@@ -57,3 +57,16 @@ html:has(.story){scroll-snap-type:y proximity;scroll-padding-top:var(--nav-heigh
 .story + section{scroll-snap-align:start}
 .story-cue{width:auto;height:auto;min-height:44px;padding:8px 17px;white-space:nowrap;font-size:13px;pointer-events:auto;cursor:pointer;bottom:max(10px,env(safe-area-inset-bottom));border-radius:24px}
 @media(prefers-reduced-motion:reduce){html:has(.story){scroll-snap-type:none}.story{height:var(--story-height)}.story-stage{position:relative;top:0}.story-stop,.story-cue{display:none}}
+/* V23: two stable native-scroll chapters; no snap or scroll interception. */
+html:has(.story){scroll-snap-type:none;scroll-behavior:auto}.story{height:calc(2 * (100svh - var(--nav-height)) + 100dvh - 100svh);background:#c8d9e0}.story-stage{height:calc(100dvh - var(--nav-height));background-color:#c8d9e0;background-size:cover;background-position:center;min-height:0}.prototype-stop{position:absolute;top:calc(100svh - var(--nav-height));height:1px;width:1px;pointer-events:none}.story-stage canvas{visibility:hidden}.story-stage[data-fallback=true] .dialogue{display:none}@media(prefers-reduced-motion:reduce){.story{height:calc(2 * (100svh - var(--nav-height)))}.story-stage{position:sticky;top:var(--nav-height)}.story-cue{display:grid}}
+/* Four stable scroll stops, one full-height sticky viewport. */
+.story{height:calc(3 * (100svh - var(--nav-height)) + 100dvh - var(--nav-height))}.story-stage{position:sticky;top:var(--nav-height);height:calc(100dvh - var(--nav-height))}
+@media(prefers-reduced-motion:reduce){.story{height:calc(4 * (100svh - var(--nav-height)))}.story-stage{position:sticky;top:var(--nav-height)}}
+/* V27: safe overlay layout, including compact and translated screens. */
+.story-stage{overflow:hidden}.story-copy{box-sizing:border-box;max-height:calc(100% - 72px);overflow:auto;overflow-wrap:anywhere}.story-cue{max-width:calc(100% - 24px);white-space:normal;text-align:center;line-height:1.2;box-sizing:border-box}.story-stage .dialogue{max-height:85px;overflow-wrap:anywhere}.hero-actions>*{min-width:0;max-width:100%;white-space:normal}.story-copy h1{overflow-wrap:anywhere}@media(max-width:760px){.story-copy{top:8px;left:10px;right:10px;padding:9px 11px;max-height:42%;}.story-copy .mobile-scene-title{font-size:clamp(18px,5vw,24px)}.story-copy .mobile-scene-text{font-size:11px}.story-copy .cta,.story-copy .hero-learn{min-height:36px;font-size:11px}.story-stage .dialogue{max-width: min(200px,60vw)}}@media(max-height:500px){.story-copy .mobile-scene-text,.story-copy #sceneText{display:none}.story-copy{padding:6px 10px}.story-copy h1{font-size:22px}.story-cue{min-height:32px;font-size:11px}}
+
+.story-stage[data-scene="0"]::after{content:attr(data-factory-label);position:absolute;top:42%;left:50%;transform:translateX(-50%);font:700 clamp(10px,1.2vw,14px)/1.2 Arial,sans-serif;letter-spacing:.12em;color:#fff;background:#17364b;padding:7px 12px;border-radius:4px;pointer-events:none;z-index:2;white-space:nowrap;}
+@media(max-width:600px){.story-stage[data-scene="0"]::after{top:39%;}}
+
+/* V29: factory role legend outside the central action. */
+.story-stage[data-scene="0"]::after{top:auto;bottom:65px;left:12px;transform:none;letter-spacing:.05em;font-size:10px;padding:6px 9px;max-width:calc(100% - 24px)}
